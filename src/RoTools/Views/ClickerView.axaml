@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoTools.ViewModels"
+             x:Class="RoTools.Views.ClickerView"
+             x:DataType="vm:ClickerViewModel">
+
+  <!-- Two rows: scrolling content, then a pinned action button that must never
+       scroll out of reach. The page inset lives on the content rather than on
+       this grid, so the scrollbar sits in the gutter and not on the cards. -->
+  <Grid RowDefinitions="*,Auto">
+
+    <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="16" MaxWidth="760" HorizontalAlignment="Stretch"
+                  Margin="30,0,30,10">
+
+        <StackPanel Spacing="3" Margin="2,0,0,2">
+          <TextBlock Classes="pageTitle" Text="Auto Clicker" />
+          <TextBlock Classes="pageSubtitle"
+                     Text="Clicks wherever the cursor already is, at a steady rate, for as long as you ask." />
+        </StackPanel>
+
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="label" Text="Clicks sent" />
+                <TextBlock Classes="hero" Text="{Binding ClickCount}" />
+              </StackPanel>
+              <TextBlock Grid.Column="1" Classes="caption" VerticalAlignment="Top"
+                         Text="{Binding Remaining}" />
+            </Grid>
+
+            <ProgressBar Maximum="100" Value="{Binding ProgressPercent}"
+                         IsVisible="{Binding HasProgress}" />
+
+            <TextBlock Classes="caption" Text="{Binding Status}" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="cardTitle" Text="Rate" />
+            <TextBlock Classes="caption" Text="{Binding RateSummary}" Margin="0,0,0,6" />
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Clicks per second" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="value"
+                         Text="{Binding Cps, StringFormat='{}{0:0} cps'}" />
+            </Grid>
+            <Slider Minimum="1" Maximum="25" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding Cps}" IsEnabled="{Binding IsIdle}" />
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Run length" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="value"
+                         Text="{Binding DurationMinutes, StringFormat='{}{0:0} min'}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="120" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding DurationMinutes}" IsEnabled="{Binding IsIdle}" />
+            <TextBlock Classes="caption" Text="{Binding DurationSummary}" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="cardTitle" Text="Button" />
+            <ComboBox ItemsSource="{Binding Buttons}"
+                      SelectedItem="{Binding SelectedButton}"
+                      HorizontalAlignment="Left"
+                      MinWidth="180"
+                      IsEnabled="{Binding IsIdle}" />
+            <TextBlock Classes="caption"
+                       Text="The clicker uses the pointer where it is - move it onto the target first." />
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <Button Grid.Row="1"
+            Classes="primary"
+            Classes.stop="{Binding IsRunning}"
+            Content="{Binding ToggleText}"
+            Command="{Binding ToggleCommand}"
+            MaxWidth="760"
+            Margin="30,12,30,26" />
+
+  </Grid>
+</UserControl>

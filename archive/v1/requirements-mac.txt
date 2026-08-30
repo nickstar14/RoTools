@@ -1,0 +1,11 @@
+# ─────────────────────────────────────────────────────────
+#  requirements-mac.txt
+#  Install:  pip install -r requirements-mac.txt
+# ─────────────────────────────────────────────────────────
+pillow
+customtkinter
+requests
+packaging
+pyobjc-framework-Quartz
+pyobjc-framework-AppKit
+pyinstaller

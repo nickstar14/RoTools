@@ -1,0 +1,117 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoTools.ViewModels"
+             x:Class="RoTools.Views.AfkView"
+             x:DataType="vm:AfkViewModel">
+
+  <!-- Two rows: scrolling content, then a pinned action button that must never
+       scroll out of reach. The page inset lives on the content rather than on
+       this grid, so the scrollbar sits in the gutter and not on the cards. -->
+  <Grid RowDefinitions="*,Auto">
+
+    <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="16" MaxWidth="760" HorizontalAlignment="Stretch"
+                  Margin="30,0,30,10">
+
+        <StackPanel Spacing="3" Margin="2,0,0,2">
+          <TextBlock Classes="pageTitle" Text="AFK Mover" />
+          <TextBlock Classes="pageSubtitle"
+                     Text="Sends a short, randomised burst of movement keys so Roblox never sees you as idle." />
+        </StackPanel>
+
+        <!-- live status -->
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="label" Text="Next action in" />
+                <TextBlock Classes="hero" Text="{Binding Countdown}" />
+              </StackPanel>
+
+              <Border Grid.Column="1" Classes="pill" VerticalAlignment="Top"
+                      ToolTip.Tip="{Binding RobloxDetail}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                           Fill="{DynamicResource SuccessBrush}"
+                           IsVisible="{Binding RobloxDetected}" />
+                  <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                           Fill="{DynamicResource TextTertiary}"
+                           IsVisible="{Binding !RobloxDetected}" />
+                  <TextBlock Classes="caption" VerticalAlignment="Center"
+                             Text="{Binding RobloxStatusText}" />
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <ProgressBar Maximum="100" Value="{Binding ProgressPercent}"
+                         IsVisible="{Binding HasProgress}" />
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="caption" Text="{Binding Status}" />
+              <TextBlock Grid.Column="1" Classes="caption" Text="{Binding SessionSummary}" />
+            </Grid>
+
+            <TextBlock Classes="caption" Text="{Binding RobloxDetail}"
+                       Foreground="{DynamicResource TextTertiary}" />
+          </StackPanel>
+        </Border>
+
+        <!-- interval -->
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="cardTitle" Text="Interval" />
+            <TextBlock Classes="caption" Text="{Binding IntervalSummary}" Margin="0,0,0,6" />
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Minimum wait" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="value"
+                         Text="{Binding MinMinutes, StringFormat='{}{0:0} min'}" />
+            </Grid>
+            <Slider Minimum="1" Maximum="18" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding MinMinutes}" IsEnabled="{Binding IsIdle}" />
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Maximum wait" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="value"
+                         Text="{Binding MaxMinutes, StringFormat='{}{0:0} min'}" />
+            </Grid>
+            <Slider Minimum="1" Maximum="18" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding MaxMinutes}" IsEnabled="{Binding IsIdle}" />
+
+            <Border Classes="divider" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Ellipse Width="7" Height="7" VerticalAlignment="Center"
+                       Fill="{DynamicResource WarningBrush}" />
+              <TextBlock Classes="caption" VerticalAlignment="Center"
+                         Text="Capped at 18 minutes - Roblox disconnects after about 20 minutes idle." />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- behaviour -->
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="cardTitle" Text="Behaviour" />
+            <ToggleSwitch Content="Bring Roblox to the front before moving"
+                          OnContent="" OffContent=""
+                          IsChecked="{Binding FocusRoblox}" />
+            <ToggleSwitch Content="Skip the move when Roblox is not running"
+                          OnContent="" OffContent=""
+                          IsChecked="{Binding RequireRoblox}" />
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <Button Grid.Row="1"
+            Classes="primary"
+            Classes.stop="{Binding IsRunning}"
+            Content="{Binding ToggleText}"
+            Command="{Binding ToggleCommand}"
+            MaxWidth="760"
+            Margin="30,12,30,26" />
+
+  </Grid>
+</UserControl>

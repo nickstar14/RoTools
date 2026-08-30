@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+dist/
+
+# .NET
+*.user
+*.suo
+.vs/
+.vscode/
+*.binlog
+
+# Python (asset tooling)
+__pycache__/
+*.pyc
+.venv/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

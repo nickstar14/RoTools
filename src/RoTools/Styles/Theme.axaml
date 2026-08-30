@@ -1,0 +1,113 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ================================================================ RoTools 2.0 design tokens. One palette per theme variant, everything else in the app refers to these keys. The window itself is translucent (acrylic / mica / vibrancy) so every surface colour here is deliberately semi-transparent: the glass reads as glass only when the layers underneath show through. ================================================================ -->
+
+  <FontFamily x:Key="UiFontFamily">Segoe UI Variable Display, SF Pro Display, Segoe UI, Inter, $Default</FontFamily>
+  <FontFamily x:Key="MonoFontFamily">Cascadia Mono, SF Mono, Consolas, Menlo, monospace</FontFamily>
+
+  <!-- Brand constants, identical in both themes -->
+  <Color x:Key="BrandRedColor">#E5342B</Color>
+  <Color x:Key="BrandGoldColor">#FFC531</Color>
+
+  <LinearGradientBrush x:Key="BrandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#FF5A3C" />
+    <GradientStop Offset="1" Color="#FFB020" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="BrandGradientHover" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#FF7255" />
+    <GradientStop Offset="1" Color="#FFC53C" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="BrandGradientPressed" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#E04A31" />
+    <GradientStop Offset="1" Color="#E09A16" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="StopGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#FF5F6D" />
+    <GradientStop Offset="1" Color="#C4344B" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="StopGradientHover" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#FF7885" />
+    <GradientStop Offset="1" Color="#D34457" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="StopGradientPressed" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#E0505C" />
+    <GradientStop Offset="1" Color="#A82B3E" />
+  </LinearGradientBrush>
+
+  <!-- Navigation glyphs (24x24 grid) -->
+  <StreamGeometry x:Key="IconAfk">M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6zM11 6.5v6l4.6 2.8 1.1-1.8-3.7-2.2V6.5z</StreamGeometry>
+  <StreamGeometry x:Key="IconClicker">M6.5 2.4 19.8 12l-5.7.9 3.2 6.3-2.6 1.3-3.2-6.4-4 4.2z</StreamGeometry>
+  <StreamGeometry x:Key="IconKeys">M4 5.5h16a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 16V8A2.5 2.5 0 0 1 4 5.5zm0 2A.5.5 0 0 0 3.5 8v8a.5.5 0 0 0 .5.5h16a.5.5 0 0 0 .5-.5V8a.5.5 0 0 0-.5-.5zm1.5 2h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm-12 4h12v2h-12z</StreamGeometry>
+  <StreamGeometry x:Key="IconLog">M4 5h16v2.2H4zm0 5.9h16v2.2H4zm0 5.9h10.5V19H4z</StreamGeometry>
+  <StreamGeometry x:Key="IconAbout">M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6zM11 10.5h2V17h-2zm0-3.6h2v2.2h-2z</StreamGeometry>
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- ================= DARK ================= -->
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="WindowTintColor">#0A0C14</Color>
+      <SolidColorBrush x:Key="WindowTint" Color="#0A0C14" />
+
+      <SolidColorBrush x:Key="CardFill" Color="#FFFFFF" Opacity="0.06" />
+      <SolidColorBrush x:Key="CardFillStrong" Color="#FFFFFF" Opacity="0.10" />
+      <SolidColorBrush x:Key="CardStroke" Color="#FFFFFF" Opacity="0.13" />
+      <SolidColorBrush x:Key="SidebarFill" Color="#050710" Opacity="0.42" />
+      <SolidColorBrush x:Key="Hairline" Color="#FFFFFF" Opacity="0.08" />
+
+      <SolidColorBrush x:Key="TextPrimary" Color="#F4F6FC" />
+      <SolidColorBrush x:Key="TextSecondary" Color="#A7AFC6" />
+      <SolidColorBrush x:Key="TextTertiary" Color="#6D758C" />
+
+      <SolidColorBrush x:Key="NavHoverFill" Color="#FFFFFF" Opacity="0.06" />
+      <SolidColorBrush x:Key="NavSelectedFill" Color="#FFFFFF" Opacity="0.12" />
+
+      <SolidColorBrush x:Key="TrackFill" Color="#FFFFFF" Opacity="0.14" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#4ADCA1" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#FFC531" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#FF6B72" />
+      <SolidColorBrush x:Key="AccentTextBrush" Color="#FFB84D" />
+
+      <Color x:Key="OrbRedColor">#7AE5342B</Color>
+      <Color x:Key="OrbGoldColor">#59FFC531</Color>
+      <Color x:Key="OrbBlueColor">#4A3B6BFF</Color>
+      <BoxShadows x:Key="CardShadow">0 10 30 0 #40000000</BoxShadows>
+    </ResourceDictionary>
+
+    <!-- ================= LIGHT ================= -->
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="WindowTintColor">#F3F5FA</Color>
+      <SolidColorBrush x:Key="WindowTint" Color="#F3F5FA" />
+
+      <SolidColorBrush x:Key="CardFill" Color="#FFFFFF" Opacity="0.72" />
+      <SolidColorBrush x:Key="CardFillStrong" Color="#FFFFFF" Opacity="0.88" />
+      <SolidColorBrush x:Key="CardStroke" Color="#1B2A4A" Opacity="0.10" />
+      <SolidColorBrush x:Key="SidebarFill" Color="#FFFFFF" Opacity="0.55" />
+      <SolidColorBrush x:Key="Hairline" Color="#1B2A4A" Opacity="0.09" />
+
+      <SolidColorBrush x:Key="TextPrimary" Color="#101322" />
+      <SolidColorBrush x:Key="TextSecondary" Color="#4E566B" />
+      <SolidColorBrush x:Key="TextTertiary" Color="#8B93A7" />
+
+      <SolidColorBrush x:Key="NavHoverFill" Color="#1B2A4A" Opacity="0.05" />
+      <SolidColorBrush x:Key="NavSelectedFill" Color="#FFFFFF" Opacity="0.95" />
+
+      <SolidColorBrush x:Key="TrackFill" Color="#1B2A4A" Opacity="0.12" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#0E9E71" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#B77800" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#D63B43" />
+      <SolidColorBrush x:Key="AccentTextBrush" Color="#C2410C" />
+
+      <Color x:Key="OrbRedColor">#59FF7A5C</Color>
+      <Color x:Key="OrbGoldColor">#4DFFD36B</Color>
+      <Color x:Key="OrbBlueColor">#3D7FA8FF</Color>
+      <BoxShadows x:Key="CardShadow">0 10 26 0 #1A1B2A4A</BoxShadows>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

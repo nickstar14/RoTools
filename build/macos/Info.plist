@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>
+  <string>RoTools</string>
+  <key>CFBundleDisplayName</key>
+  <string>RoTools</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.rotools.app</string>
+  <key>CFBundleExecutable</key>
+  <string>RoTools</string>
+  <key>CFBundleIconFile</key>
+  <string>icon.icns</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>__SHORT_VERSION__</string>
+  <key>CFBundleVersion</key>
+  <string>__BUNDLE_VERSION__</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>11.0</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.utilities</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSSupportsAutomaticGraphicsSwitching</key>
+  <true/>
+  <!-- RoTools asks the system to bring Roblox to the front before it types.
+       macOS shows this reason the first time that happens. -->
+  <key>NSAppleEventsUsageDescription</key>
+  <string>RoTools brings the Roblox window to the front before sending keystrokes.</string>
+</dict>
+</plist>

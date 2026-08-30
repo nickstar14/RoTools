@@ -1,0 +1,180 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:RoTools.ViewModels"
+        xmlns:views="using:RoTools.Views"
+        x:Class="RoTools.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="RoTools"
+        Width="1020" Height="720"
+        MinWidth="880" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        Icon="/Assets/logo-icon.png"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="PreferSystemChrome"
+        ExtendClientAreaTitleBarHeightHint="-1">
+
+  <Window.KeyBindings>
+    <KeyBinding Gesture="F6" Command="{Binding StopAllCommand}" />
+  </Window.KeyBindings>
+
+  <Panel>
+
+    <!-- Layer 1: the frosted window material itself -->
+    <ExperimentalAcrylicBorder IsHitTestVisible="False">
+      <ExperimentalAcrylicBorder.Material>
+        <ExperimentalAcrylicMaterial BackgroundSource="Digger"
+                                     TintColor="{DynamicResource WindowTintColor}"
+                                     TintOpacity="1"
+                                     MaterialOpacity="0.70" />
+      </ExperimentalAcrylicBorder.Material>
+    </ExperimentalAcrylicBorder>
+
+    <!-- Layer 2: soft brand light behind the glass -->
+    <Grid IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Width="620" Height="620" Margin="-190,-240,0,0"
+               HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Offset="0" Color="{DynamicResource OrbRedColor}" />
+            <GradientStop Offset="1" Color="#00000000" />
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+
+      <Ellipse Width="560" Height="560" Margin="0,0,-170,-220"
+               HorizontalAlignment="Right" VerticalAlignment="Bottom">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Offset="0" Color="{DynamicResource OrbGoldColor}" />
+            <GradientStop Offset="1" Color="#00000000" />
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+
+      <Ellipse Width="460" Height="460" Margin="0,-160,-120,0"
+               HorizontalAlignment="Right" VerticalAlignment="Top">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Offset="0" Color="{DynamicResource OrbBlueColor}" />
+            <GradientStop Offset="1" Color="#00000000" />
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+    </Grid>
+
+    <!-- Layer 3: chrome -->
+    <Grid ColumnDefinitions="252,*">
+
+      <!-- ============ sidebar ============ -->
+      <Border Grid.Column="0"
+              Background="{DynamicResource SidebarFill}"
+              BorderBrush="{DynamicResource Hairline}"
+              BorderThickness="0,0,1,0">
+        <DockPanel Margin="14,0,14,16">
+
+          <StackPanel DockPanel.Dock="Top" Margin="0,42,0,18">
+            <Image Name="SidebarLogo"
+                   Source="/Assets/logo-wordmark.png"
+                   Height="46"
+                   HorizontalAlignment="Left"
+                   Margin="8,0,0,7" />
+            <TextBlock Classes="caption"
+                       Margin="10,0,0,0"
+                       Text="{Binding Version, StringFormat='version {0}'}" />
+          </StackPanel>
+
+          <!-- Always-visible status: every tool, every page. -->
+          <StackPanel DockPanel.Dock="Bottom" Spacing="10">
+            <Border Classes="card" Padding="13,11" CornerRadius="14">
+              <StackPanel Spacing="7">
+                <Grid ColumnDefinitions="Auto,*">
+                  <Ellipse Width="7" Height="7" VerticalAlignment="Center" Margin="0,0,8,0"
+                           Fill="{DynamicResource SuccessBrush}"
+                           IsVisible="{Binding AnyRunning}" />
+                  <Ellipse Width="7" Height="7" VerticalAlignment="Center" Margin="0,0,8,0"
+                           Fill="{DynamicResource TextTertiary}"
+                           IsVisible="{Binding !AnyRunning}" />
+                  <TextBlock Grid.Column="1" Classes="caption" VerticalAlignment="Center"
+                             Text="{Binding RunStateText}" />
+                </Grid>
+
+                <Border Classes="divider" Margin="0,1" />
+
+                <ItemsControl ItemsSource="{Binding Tools}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ToolStatusViewModel">
+                      <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                        <TextBlock Classes="statusName"
+                                   Classes.on="{Binding IsRunning}"
+                                   Text="{Binding Name}" />
+                        <TextBlock Grid.Column="1" Classes="statusDetail"
+                                   Classes.on="{Binding IsRunning}"
+                                   Text="{Binding Detail}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <Button Classes="ghost"
+                    HorizontalAlignment="Stretch"
+                    Command="{Binding StopAllCommand}"
+                    Content="{Binding EmergencyKeyName, StringFormat='Stop everything · {0}'}" />
+          </StackPanel>
+
+          <StackPanel Spacing="2" VerticalAlignment="Top">
+            <RadioButton Classes="nav" GroupName="Nav" Content="AFK Mover"
+                         Tag="{StaticResource IconAfk}"
+                         IsChecked="{Binding IsAfk, Mode=OneWay}"
+                         Command="{Binding SelectPageCommand}" CommandParameter="afk" />
+            <RadioButton Classes="nav" GroupName="Nav" Content="Auto Clicker"
+                         Tag="{StaticResource IconClicker}"
+                         IsChecked="{Binding IsClicker, Mode=OneWay}"
+                         Command="{Binding SelectPageCommand}" CommandParameter="clicker" />
+            <RadioButton Classes="nav" GroupName="Nav" Content="Key Presser"
+                         Tag="{StaticResource IconKeys}"
+                         IsChecked="{Binding IsKeyPresser, Mode=OneWay}"
+                         Command="{Binding SelectPageCommand}" CommandParameter="keys" />
+            <RadioButton Classes="nav" GroupName="Nav" Content="Activity Log"
+                         Tag="{StaticResource IconLog}"
+                         IsChecked="{Binding IsLog, Mode=OneWay}"
+                         Command="{Binding SelectPageCommand}" CommandParameter="log" />
+            <RadioButton Classes="nav" GroupName="Nav" Content="About"
+                         Tag="{StaticResource IconAbout}"
+                         IsChecked="{Binding IsAbout, Mode=OneWay}"
+                         Command="{Binding SelectPageCommand}" CommandParameter="about" />
+          </StackPanel>
+
+        </DockPanel>
+      </Border>
+
+      <!-- ============ content ============ -->
+      <Grid Grid.Column="1" RowDefinitions="38,*">
+
+        <!-- drag strip under the system caption buttons -->
+        <Border Grid.Row="0" Background="Transparent" PointerPressed="OnTitleBarPressed" />
+
+        <Panel Grid.Row="1">
+          <ContentControl IsVisible="{Binding IsAfk}">
+            <views:AfkView DataContext="{Binding Afk}" />
+          </ContentControl>
+          <ContentControl IsVisible="{Binding IsClicker}">
+            <views:ClickerView DataContext="{Binding Clicker}" />
+          </ContentControl>
+          <ContentControl IsVisible="{Binding IsKeyPresser}">
+            <views:KeyPresserView DataContext="{Binding KeyPresser}" />
+          </ContentControl>
+          <ContentControl IsVisible="{Binding IsLog}">
+            <views:LogView DataContext="{Binding Log}" />
+          </ContentControl>
+          <ContentControl IsVisible="{Binding IsAbout}">
+            <views:AboutView DataContext="{Binding About}" />
+          </ContentControl>
+        </Panel>
+      </Grid>
+
+    </Grid>
+  </Panel>
+</Window>

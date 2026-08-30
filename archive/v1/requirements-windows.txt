@@ -1,0 +1,11 @@
+# ─────────────────────────────────────────────────────────
+#  requirements-windows.txt
+#  Install:  pip install -r requirements-windows.txt
+# ─────────────────────────────────────────────────────────
+pillow
+customtkinter
+requests
+packaging
+pydirectinput
+pygetwindow
+pyinstaller

@@ -1,0 +1,111 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoTools.ViewModels"
+             x:Class="RoTools.Views.AboutView"
+             x:DataType="vm:AboutViewModel">
+
+  <!-- The inset lives on the content, not on this grid and not as ScrollViewer
+       padding: padding is not part of the scrollable extent (the last card
+       would be unreachable), and an inset grid would put the scrollbar right on
+       the edge of the cards. -->
+  <Grid>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="16" MaxWidth="760" HorizontalAlignment="Stretch" Margin="30,0,30,40">
+
+        <StackPanel Spacing="3" Margin="2,0,0,2">
+          <TextBlock Classes="pageTitle" Text="About" />
+          <TextBlock Classes="pageSubtitle" Text="Version, updates, appearance and safety settings." />
+        </StackPanel>
+
+        <Border Classes="card">
+          <Grid ColumnDefinitions="Auto,18,*">
+            <Image Name="AboutLogo" Grid.Column="0" Source="/Assets/logo-icon.png"
+                   Width="76" Height="76" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="2" Spacing="5">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="RoTools" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <Border Classes="pill" Padding="9,3" VerticalAlignment="Center">
+                  <TextBlock Classes="caption" Text="{Binding Version}" />
+                </Border>
+                <Border Classes="pill" Padding="9,3" VerticalAlignment="Center"
+                        IsVisible="{Binding IsPreRelease}">
+                  <TextBlock Classes="caption" Text="BETA"
+                             Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold" />
+                </Border>
+              </StackPanel>
+              <TextBlock Classes="caption" Text="{Binding PlatformSummary}" />
+              <TextBlock Classes="caption" Text="{Binding BackendSummary, StringFormat='Input backend: {0}'}" />
+              <TextBlock Classes="caption" Text="{Binding ConfigFolder, StringFormat='Settings: {0}'}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="cardTitle" Text="Updates" />
+            <TextBlock Classes="caption" Text="{Binding UpdateStatus}" />
+
+            <ProgressBar Maximum="100" Value="{Binding DownloadProgress}"
+                         IsVisible="{Binding IsDownloading}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Classes="ghost"
+                      Content="{Binding InstallButtonText}"
+                      Command="{Binding InstallUpdateCommand}"
+                      IsVisible="{Binding CanInstall}"
+                      IsEnabled="{Binding IsIdle}" />
+              <Button Classes="ghost" Content="Check now"
+                      Command="{Binding CheckUpdatesCommand}"
+                      IsEnabled="{Binding IsIdle}" />
+              <Button Classes="ghost" Content="Open releases"
+                      Command="{Binding OpenReleasesCommand}" />
+            </StackPanel>
+
+            <ToggleSwitch Content="Check for updates when RoTools starts"
+                          OnContent="" OffContent=""
+                          IsChecked="{Binding CheckUpdatesOnLaunch}" />
+            <ToggleSwitch Content="Include beta releases"
+                          OnContent="" OffContent=""
+                          IsChecked="{Binding IncludeBetaUpdates}" />
+
+            <TextBlock Classes="caption"
+                       Text="Updates come from this project's GitHub releases. RoTools downloads the installer, checks it against the release's published SHA-256 checksum, then hands over to the installer and restarts - it never writes over its own running files." />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="cardTitle" Text="Appearance" />
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="Theme" />
+              <ComboBox ItemsSource="{Binding Themes}"
+                        SelectedItem="{Binding SelectedTheme}"
+                        MinWidth="180" HorizontalAlignment="Left" />
+            </StackPanel>
+            <TextBlock Classes="caption"
+                       Text="System follows your OS light/dark setting and updates as it changes." />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="cardTitle" Text="Emergency stop" />
+            <ToggleSwitch Content="Global hotkey"
+                          OnContent="" OffContent=""
+                          IsChecked="{Binding EmergencyHotkeyEnabled}" />
+            <TextBlock Classes="caption" Text="{Binding HotkeySummary}" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="cardTitle" Text="Play fair" />
+            <TextBlock Classes="caption"
+                       Text="Automated input can break the rules of individual Roblox experiences. Use RoTools where it is allowed, and never on someone else's machine." />
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

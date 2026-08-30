@@ -1,0 +1,136 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoTools.ViewModels"
+             x:Class="RoTools.Views.KeyPresserView"
+             x:DataType="vm:KeyPresserViewModel">
+
+  <!-- Two rows: scrolling content, then a pinned action button that must never
+       scroll out of reach. The page inset lives on the content rather than on
+       this grid, so the scrollbar sits in the gutter and not on the cards. -->
+  <Grid RowDefinitions="*,Auto">
+
+    <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="16" MaxWidth="760" HorizontalAlignment="Stretch"
+                  Margin="30,0,30,10">
+
+        <StackPanel Spacing="3" Margin="2,0,0,2">
+          <TextBlock Classes="pageTitle" Text="Key Presser" />
+          <TextBlock Classes="pageSubtitle"
+                     Text="Press one key an exact number of times across an exact window - 20 presses of X in 15 seconds, say." />
+        </StackPanel>
+
+        <!-- live status -->
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="label" Text="Presses sent" />
+                <TextBlock Classes="hero" Text="{Binding PressCountText}" />
+              </StackPanel>
+              <TextBlock Grid.Column="1" Classes="caption" VerticalAlignment="Top"
+                         TextAlignment="Right"
+                         Text="{Binding BurstProgress}" />
+            </Grid>
+
+            <ProgressBar Maximum="100" Value="{Binding ProgressPercent}"
+                         IsVisible="{Binding HasProgress}" />
+
+            <TextBlock Classes="caption" Text="{Binding Status}" />
+          </StackPanel>
+        </Border>
+
+        <!-- the request -->
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <TextBlock Classes="cardTitle" Text="What to press" />
+
+            <Grid ColumnDefinitions="*,16,*,16,*">
+              <StackPanel Grid.Column="0" Spacing="6">
+                <TextBlock Classes="label" Text="Key" />
+                <ComboBox ItemsSource="{Binding Keys}"
+                          SelectedItem="{Binding SelectedKey}"
+                          HorizontalAlignment="Stretch"
+                          MaxDropDownHeight="320"
+                          IsEnabled="{Binding IsIdle}" />
+              </StackPanel>
+
+              <StackPanel Grid.Column="2" Spacing="6">
+                <TextBlock Classes="label" Text="Times" />
+                <NumericUpDown Value="{Binding Count}"
+                               Minimum="1" Maximum="100000" Increment="1"
+                               FormatString="0"
+                               HorizontalAlignment="Stretch"
+                               IsEnabled="{Binding IsIdle}" />
+              </StackPanel>
+
+              <StackPanel Grid.Column="4" Spacing="6">
+                <TextBlock Classes="label" Text="Over (seconds)" />
+                <NumericUpDown Value="{Binding Seconds}"
+                               Minimum="0.1" Maximum="86400" Increment="1"
+                               FormatString="0.##"
+                               HorizontalAlignment="Stretch"
+                               IsEnabled="{Binding IsIdle}" />
+              </StackPanel>
+            </Grid>
+
+            <Border CornerRadius="14" Padding="16,13"
+                    Background="{DynamicResource CardFillStrong}"
+                    BorderBrush="{DynamicResource CardStroke}"
+                    BorderThickness="1">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="caption" Text="The plan" />
+                <TextBlock Text="{Binding Plan}" FontSize="13.5" LineHeight="20" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- fine tuning -->
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="cardTitle" Text="Fine tuning" />
+            <TextBlock Classes="caption" Margin="0,0,0,6"
+                       Text="Hold time is how long each press lasts; jitter keeps the rhythm from looking machine-perfect." />
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Hold each press" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="value"
+                         Text="{Binding HoldMilliseconds, StringFormat='{}{0:0} ms'}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="300" TickFrequency="5" IsSnapToTickEnabled="True"
+                    Value="{Binding HoldMilliseconds}" IsEnabled="{Binding IsIdle}" />
+            <TextBlock Classes="caption" Text="{Binding HoldSummary}" />
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+              <TextBlock Classes="label" Text="Timing jitter" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="value"
+                         Text="{Binding JitterPercent, StringFormat='{}{0:0}%'}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding JitterPercent}" IsEnabled="{Binding IsIdle}" />
+            <TextBlock Classes="caption" Text="{Binding JitterSummary}" />
+
+            <Border Classes="divider" Margin="0,10,0,4" />
+
+            <ToggleSwitch Content="Repeat the burst until stopped"
+                          OnContent="" OffContent=""
+                          IsChecked="{Binding Loop}" />
+            <ToggleSwitch Content="Focus Roblox before each burst"
+                          OnContent="" OffContent=""
+                          IsChecked="{Binding FocusRoblox}" />
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <Button Grid.Row="1"
+            Classes="primary"
+            Classes.stop="{Binding IsRunning}"
+            Content="{Binding ToggleText}"
+            Command="{Binding ToggleCommand}"
+            MaxWidth="760"
+            Margin="30,12,30,26" />
+
+  </Grid>
+</UserControl>

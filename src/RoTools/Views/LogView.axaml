@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RoTools.ViewModels"
+             xmlns:svc="using:RoTools.Services"
+             xmlns:conv="using:RoTools.Converters"
+             x:Class="RoTools.Views.LogView"
+             x:DataType="vm:LogViewModel">
+
+  <UserControl.Resources>
+    <conv:LogKindBrushConverter x:Key="KindBrush" />
+  </UserControl.Resources>
+
+  <Grid Margin="30,0,30,28" RowDefinitions="Auto,*,Auto">
+
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="2,0,0,14">
+      <StackPanel Spacing="3">
+        <TextBlock Classes="pageTitle" Text="Activity Log" />
+        <TextBlock Classes="pageSubtitle" Text="Everything the tools did this session." />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+        <Button Classes="ghost" Content="Open folder" Command="{Binding OpenFolderCommand}" />
+        <Button Classes="ghost" Content="Clear" Command="{Binding ClearCommand}" />
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="1" Classes="card" Padding="6">
+      <ScrollViewer Name="LogScroller" Padding="14,12,8,12">
+        <ItemsControl ItemsSource="{Binding Entries}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="svc:LogEntry">
+              <Grid ColumnDefinitions="66,*" Margin="0,2">
+                <TextBlock Classes="mono"
+                           Text="{Binding Time}"
+                           Foreground="{DynamicResource TextTertiary}" />
+                <TextBlock Grid.Column="1"
+                           Classes="mono"
+                           Text="{Binding Message}"
+                           Foreground="{Binding Kind, Converter={StaticResource KindBrush}}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+
+    <TextBlock Grid.Row="2" Classes="caption" Margin="4,10,0,0"
+               Text="{Binding LogFilePath, StringFormat='Written to {0}'}" />
+  </Grid>
+</UserControl>
