@@ -61,8 +61,8 @@
       <SolidColorBrush x:Key="Hairline" Color="#FFFFFF" Opacity="0.08" />
 
       <SolidColorBrush x:Key="TextPrimary" Color="#F4F6FC" />
-      <SolidColorBrush x:Key="TextSecondary" Color="#A7AFC6" />
-      <SolidColorBrush x:Key="TextTertiary" Color="#6D758C" />
+      <SolidColorBrush x:Key="TextSecondary" Color="#CDD4E6" />
+      <SolidColorBrush x:Key="TextTertiary" Color="#A2AAC2" />
 
       <SolidColorBrush x:Key="NavHoverFill" Color="#FFFFFF" Opacity="0.06" />
       <SolidColorBrush x:Key="NavSelectedFill" Color="#FFFFFF" Opacity="0.12" />
@@ -91,8 +91,8 @@
       <SolidColorBrush x:Key="Hairline" Color="#1B2A4A" Opacity="0.09" />
 
       <SolidColorBrush x:Key="TextPrimary" Color="#101322" />
-      <SolidColorBrush x:Key="TextSecondary" Color="#4E566B" />
-      <SolidColorBrush x:Key="TextTertiary" Color="#8B93A7" />
+      <SolidColorBrush x:Key="TextSecondary" Color="#39415A" />
+      <SolidColorBrush x:Key="TextTertiary" Color="#5E6780" />
 
       <SolidColorBrush x:Key="NavHoverFill" Color="#1B2A4A" Opacity="0.05" />
       <SolidColorBrush x:Key="NavSelectedFill" Color="#FFFFFF" Opacity="0.95" />
